@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Multiplica y Juega 🎯 | Juego didáctico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Multiplica y Juega 🎯</h1>
+        <div class="small">Juego didáctico para aprender tablas de multiplicar — interactivo y divertido</div>
+      </div>
+    </header>
+
+    <div class="controls card">
+      <div>
+        <label>Tabla</label>
+        <select id="timesTable">
+          <option value="0">Aleatorio</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Dificultad</label>
+        <select id="difficulty">
+          <option value="easy">Fácil (0-5)</option>
+          <option value="medium" selected>Media (0-10)</option>
+          <option value="hard">Difícil (0-12)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Modo</label>
+        <select id="mode">
+          <option value="practice">Práctica</option>
+          <option value="quiz">Quiz (10 preguntas)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Tiempo por pregunta (seg)</label>
+        <input id="timeLimit" type="number" min="0" value="0" />
+      </div>
+
+      <button id="startBtn">Iniciar</button>
+    </div>
+
+    <main>
+      <section class="card play-area">
+        <div class="hint small" id="hint">Selecciona opciones y presiona Iniciar.</div>
+        <div class="question" id="question">—</div>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback"></div>
+
+        <div class="nav-buttons">
+          <button id="showSolution">Mostrar solución</button>
+          <button id="nextBtn" class="green">Siguiente</button>
+        </div>
+      </section>
+
+      <aside class="card scoreboard">
+        <div class="row"><div class="small">Puntaje</div><div id="score">0</div></div>
+        <div class="row"><div class="small">Preguntas</div><div id="asked">0</div></div>
+        <div class="row"><div class="small">Aciertos</div><div id="correct">0</div></div>
+        <div class="row"><div class="small">Errores</div><div id="wrong">0</div></div>
+
+        <div>
+          <div class="small">Progreso</div>
+          <div class="progress"><div class="bar" id="progressBar"></div></div>
+        </div>
+
+        <div class="help">
+          <label>Modo de ayuda</label>
+          <select id="helpMode">
+            <option value="none">Sin ayuda</option>
+            <option value="hint">Sugerencia</option>
+            <option value="step">Paso a paso</option>
+          </select>
+        </div>
+
+        <div class="aside-buttons">
+          <button id="resetBtn" class="red">Reiniciar</button>
+          <button id="shareBtn" class="purple">Compartir resultado</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Hecho con ❤️ por Myle — Para practicar multiplicaciones de forma divertida</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
